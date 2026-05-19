@@ -19,7 +19,7 @@ public class Db {
 	public void setPassword(String password) {
 		this.password = password;
 	}
-	private String jdbcUrl = "jdbc:postgresql:w1town_test";
+	private String jdbcUrl = "jdbc:postgresql:w1town";
 	private String user = "postgres";
 	private String password = "postgres";
 }

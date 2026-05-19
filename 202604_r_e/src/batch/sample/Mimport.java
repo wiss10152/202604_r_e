@@ -1,4 +1,4 @@
-package batch;
+package batch.sample;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
