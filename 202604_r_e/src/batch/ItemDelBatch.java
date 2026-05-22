@@ -11,7 +11,7 @@ import java.sql.PreparedStatement;
 public class ItemDelBatch {
     public void execute(Db db, String csvPath) {
         // 基本のSQL（開始日がある場合）
-        String sqlFull = "UPDATE items SET is_deleted = 1, updated_at = CURRENT_TIMESTAMP "
+        String sqlFull = "UPDATE items SET is_deleted = 1, updated_by= 'batch_system',updated_at = CURRENT_TIMESTAMP "
                        + "WHERE category_id = ? AND item_name = ? AND price = ? AND start_date = ? AND end_date IS NOT DISTINCT FROM ? AND is_deleted = 0";
         
         // 開始日が指定されていない場合のSQL

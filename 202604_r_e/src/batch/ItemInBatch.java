@@ -11,9 +11,9 @@ import java.sql.PreparedStatement;
 public class ItemInBatch {
     public void execute(Db db, String csvPath) {
         // SQLに image_path を追加 (3番目のパラメータ)
-        String sqlItem = "INSERT INTO items (category_id, item_name, image_path, price, start_date, end_date, created_by) VALUES (?, ?, ?, ?, ?, ?, 'batch_system')";
+        String sqlItem = "INSERT INTO items (category_id, item_name, image_path, price, start_date, end_date, created_by,updated_by) VALUES (?, ?, ?, ?, ?, ?, 'batch_system', 'batch_system')";
         // PostgreSQLのlastval()を使用して直前のitem_idを取得
-        String sqlStock = "INSERT INTO stock (item_id, stock, created_by) VALUES (lastval(), ?, 'batch_system')";
+        String sqlStock = "INSERT INTO stock (item_id, stock, created_by, updated_by) VALUES (lastval(), ?, 'batch_system', 'batch_system')";
 
         try (Connection conn = DriverManager.getConnection(db.getJdbcUrl(), db.getUser(), db.getPassword());
              BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(csvPath), StandardCharsets.UTF_8))) {
